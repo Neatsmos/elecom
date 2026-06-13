@@ -1,0 +1,23 @@
+<div>
+    <label for="category_id" class="fw-bold mb-2">Select A Category For Your Product</label>
+    <select class="form-control" name="category_id" wire:model.live="selectedCategory">
+        <option value="">Select Category</option>
+        @foreach($categories as $category)
+            <option value="{{ $category->id }}">
+                {{ $category->category_name }}
+            </option>
+        @endforeach
+    </select>
+    <label for="subcategory_id" class="fw-bold mb-2 mt-3">Select A SubCategory For Your Product</label>
+    <select class="form-control" name="subcategory_id">
+        <option value="">Select Sub Category</option>
+        @forelse($subcategories as $subcategory)
+            <option value="{{ $subcategory->id }}">
+                {{ $subcategory->subcategory_name }}
+            </option>
+        @empty
+            <option disabled>No SubCategories Found</option>
+        @endforelse
+    </select>
+    <div>Selected SubCategory ID: {{ $selectedSubcategory }}</div>
+</div>
