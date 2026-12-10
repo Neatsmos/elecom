@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Livewire;
 
 use App\Models\Category;
@@ -27,7 +26,6 @@ class CategorySubcategory extends Component
             $this->subcategories = SubCategory::where('category_id', $categoryId)->get();
         }
     }
-
     public function render()
     {
         return view('livewire.category-subcategory');
